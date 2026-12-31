@@ -1,49 +1,75 @@
-function rpsS (choice = [pChoice1, pChoice2, pChoice3]) {
-  let rps = ["rock", "paper", "scissor"];
-  let score = 0
-  let eScore = 0
-  let opponent = [];
+const title = document.querySelector(".rps_title")
+const choiceButtons = document.querySelectorAll(".rps_icon button")
+const opponentChoice = document.querySelector(".rps_enemy")
+const result = document.querySelector(".rps_result")
+const score = document.querySelector("#score")
 
-  for(let i = 0; i < 5; i++) {
-    
-    let randomNum = Math.floor(Math.random() * 3)
-    opponent.push(rps[randomNum])
-    if(choice[i] === "paper") {
-      console.log(`your choice for round ${i + 1} is paper`)
-    } else if(choice[i] === "scissor") {
-      console.log(`your choice for round ${i + 1} is scissor`) 
-    } else if(choice[i] === "rock") {
-      console.log(`your choice for round ${i + 1} is rock`)
-    } else {
-      console.log("Error because the choice is not rock/paper/scissor")
-      return
+const myScoreDisplay = score.children[0]
+const opponentScoreDisplay = score.children[1]
+
+let rps = ["rock", "paper", "scissor"];
+
+let game = true
+let opponentScore = 0
+let myScore = 0
+let count = 0
+
+function rpsMain(i) {
+  let opponent = ""
+
+  let randomNum = Math.floor(Math.random() * 3)
+  opponent = rps[randomNum]
+  
+    if(i === opponent) {
+      return "the same answer as you : Draw"
     }
-    console.log(`opponents choice for round ${i + 1} is ${opponent[i]}`)
-    if(choice[i] === opponent[i]) {
-      console.log("*DRAW!*");
-    } else if(choice[i] === "paper" && opponent[i] === "rock") {
-      console.log("*Player Wins!*");
-      score++
-    } else if(choice[i] === "scissor" && opponent[i] === "paper") {
-      console.log("*Player Wins!*");
-      score++
-    } else if(choice[i] === "rock" && opponent[i] === "scissor") {
-      console.log("*Player Wins!*");
-      score++
-    } else {
-      console.log("*Opponent Wins!*")
-      eScore++
-      }
-    
-    
-    
+    else if(i === "rock" && opponent === "scissor") {
+    myScore++
+  } else if(i === "paper" && opponent === "rock") {
+    myScore++
+  } else if(i === "scissor" && opponent === "paper") {
+    myScore++
+  } else {
+    opponentScore++
   }
-  if(score > eScore) {
-      console.log("Winner = Player");
-    } else if(score === eScore) {
-      console.log("Winner = None");
-    } else console.log("Winner = Opponents");
+  
+  return opponent
+}
+
+function winner() {
+  if(opponentScore < myScore) {
+    return "opponent's win"
+  } else if(opponentScore === myScore) {
+    return "Draw"
+  } else {
+    return "you're win"
+  }
+}
+
+choiceButtons.forEach((b, i) => {
+  b.addEventListener("click", () => {
+    if(count >= 5) {
+      game = true
+      return;
+    }
+
+    opponentChoice.textContent = `your enemy picked ${rpsMain(rps[i])}`
+    myScoreDisplay.textContent = `Your Current Score : ${myScore}`
+    opponentScoreDisplay.textContent = `Opponents Current Score : ${opponentScore}`
+    count++
+  })
+});
+
+
+
+if(!game) {
+  let r = document.createElement("h1")
+  r.textContent = `The result of this battle is ${winner()}`
+
+  let tryAgain = document.createElement("button")
+  tryAgain.textContent = "Try Again?"
+
+  result.appendChild(r, tryAgain)
 }
 
 
-rpsS(["rock", "paper", "paper", "rock", "scissor"])
