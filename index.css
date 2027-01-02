@@ -1,0 +1,111 @@
+/* Basic page reset and centering */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+  color: #222;
+  background-color: #f9f9f9;
+}
+
+.rps_title {
+  margin-bottom: 24px;
+}
+
+/* Row of rock / paper / scissor buttons */
+.rps_icon,
+.rps_enemy {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.rps_icon button,
+.rps_enemy button {
+  width: 110px;
+  height: 110px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rps_icon button:hover {
+  transform: translateY(-3px);
+  border-color: #222;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.rps_icon button:active {
+  transform: translateY(0);
+}
+
+.rps_icon img,
+.rps_enemy img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+img.scissor {
+  transform: rotate(-90deg) scale(1.08);
+}
+
+img.paper {
+  transform: scale(0.95);
+}
+
+.rps_enemy {
+  display: flex;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 16px;
+  min-height: 110px; /* biar layout tidak loncat saat klik pertama */
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #eee;
+}
+
+.rps_enemy {
+  flex-direction: column;
+  align-items: center;
+  font-size: 18px;
+  margin-bottom: 16px;
+  min-height: 24px; /* keeps layout from jumping on first click */
+}
+
+/* Score container */
+#score {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+/* Result section (appears after 5 rounds) */
+.rps_result {
+  margin-top: 24px;
+}
+
+.rps_result h1 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}

@@ -9,67 +9,92 @@ const opponentScoreDisplay = score.children[1]
 
 let rps = ["rock", "paper", "scissor"];
 
-let game = true
+let game = false
 let opponentScore = 0
 let myScore = 0
 let count = 0
 
 function rpsMain(i) {
-  let opponent = ""
-
-  let randomNum = Math.floor(Math.random() * 3)
-  opponent = rps[randomNum]
+  const randomNum = Math.floor(Math.random() * 3)
+  const opponent = rps[randomNum]
+  let result = ""
   
-    if(i === opponent) {
-      return "the same answer as you : Draw"
-    }
-    else if(i === "rock" && opponent === "scissor") {
+  if(i === opponent){
+    result = "Draw"
+  }
+  else if(
+    (i === "rock" && opponent === "scissor") ||
+    (i === "paper" && opponent === "rock") ||
+    (i === "scissor" && opponent === "paper")
+  ) {
     myScore++
-  } else if(i === "paper" && opponent === "rock") {
-    myScore++
-  } else if(i === "scissor" && opponent === "paper") {
-    myScore++
-  } else {
+    result = "You Win"
+  }
+  else {
     opponentScore++
+    result = "Opponent Win"
   }
   
-  return opponent
+  return [randomNum, result]
 }
 
 function winner() {
-  if(opponentScore < myScore) {
-    return "opponent's win"
+  if(myScore < opponentScore) {
+    return "opponent"
   } else if(opponentScore === myScore) {
     return "Draw"
   } else {
-    return "you're win"
+    return "you"
   }
 }
 
 choiceButtons.forEach((b, i) => {
   b.addEventListener("click", () => {
-    if(count >= 5) {
-      game = true
-      return;
-    }
+    if(game) return
+    
+    const opponentPick = rpsMain(rps[i]);
+    const clonedButton = choiceButtons[opponentPick[0]].cloneNode(true)
+    
+    const label = document.createElement("h3")
+    label.textContent = `You Opponent Pick a ${rps[opponentPick[0]]}`
 
-    opponentChoice.textContent = `your enemy picked ${rpsMain(rps[i])}`
+    const resultLabel = document.createElement("h3")
+    resultLabel.textContent = opponentPick[1]
+
+    opponentChoice.replaceChildren(label, clonedButton, resultLabel)
+    console.log(opponentPick);
+    
     myScoreDisplay.textContent = `Your Current Score : ${myScore}`
     opponentScoreDisplay.textContent = `Opponents Current Score : ${opponentScore}`
     count++
+
+    if(count === 5) {
+      game = true
+      showResult()
+    }
   })
 });
 
-
-
-if(!game) {
+function showResult() {
   let r = document.createElement("h1")
-  r.textContent = `The result of this battle is ${winner()}`
+  r.textContent = `The winner of this battle is ${winner()}`
 
   let tryAgain = document.createElement("button")
   tryAgain.textContent = "Try Again?"
 
-  result.appendChild(r, tryAgain)
+  tryAgain.addEventListener("click", () => {
+    opponentScore = 0
+    myScore = 0
+    count = 0
+    game = false
+
+    myScoreDisplay.textContent = `Your Current Score : ${myScore}`
+    opponentScoreDisplay.textContent = `Opponents Current Score : ${opponentScore}`
+
+    result.removeChild(tryAgain)
+    result.removeChild(r)
+    opponentChoice.textContent = ""
+  })
+  result.appendChild(r)
+  result.appendChild(tryAgain)
 }
-
-
